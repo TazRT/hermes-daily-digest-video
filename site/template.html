@@ -253,6 +253,49 @@
     }
     .card:hover{transform:none}
   }
+  /* ---------- BTS news ---------- */
+  .bts{
+    padding-bottom:clamp(56px,8vw,110px);
+  }
+  .bts__head{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;
+    padding-top:clamp(20px,3vw,30px);
+    border-top:1px solid var(--border);
+    margin-bottom:18px;
+  }
+  .bts__head h2{
+    font-size:clamp(20px,2.6vw,26px);
+    letter-spacing:-.01em;
+  }
+  .bts__stamp{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--faint);
+  }
+  .bts__body{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-card);
+    padding:clamp(16px,2.4vw,26px);
+    color:var(--text);
+    font-size:15px;
+    line-height:1.85;
+  }
+  .bts__body:empty{display:none}
+  .bts__body h3{
+    margin:0 0 10px;
+    font-size:16px;font-weight:600;
+  }
+  .bts__body h3:not(:first-child){margin-top:22px}
+  .bts__body p{margin:0 0 10px}
+  .bts__body ul{margin:0 0 12px;padding-left:1.2em}
+  .bts__body li{margin:4px 0}
+  .bts__body a{word-break:break-word}
+  .bts__body .note{
+    color:var(--muted);font-size:13px;line-height:1.7;margin-top:14px;
+  }
 </style>
 </head>
 <body>
@@ -281,6 +324,16 @@
   <section class="reels wrap" aria-label="公開中の動画">
     <div class="grid{{GRID_CLASS}}">
 {{CARDS}}
+    </div>
+  </section>
+
+  <section class="bts wrap" aria-labelledby="bts-title">
+    <div class="bts__head">
+      <h2 id="bts-title">BTS 最新ニュース</h2>
+      <span class="bts__stamp">BTS News · {{BTS_UPDATED}}</span>
+    </div>
+    <div class="bts__body">
+{{BTS_NEWS}}
     </div>
   </section>
 </main>
