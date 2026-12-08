@@ -4,73 +4,74 @@
 <style>
 :root{--bg:#0b1220;--card:#141d2f;--ink:#e8eefc;--muted:#9fb0cc;--accent:#f0b429}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:18.7px/1.65 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
 .wrap{max-width:920px;margin:0 auto;padding:28px 18px 80px}
-header h1{margin:0 0 6px;font-size:30px;letter-spacing:.02em}
+header h1{margin:0 0 6px;font-size:32.7px;letter-spacing:.02em}
 header p{margin:0;color:var(--muted)}
-h3{margin:34px 0 12px;font-size:20px}
+h3{margin:34px 0 12px;font-size:22.7px}
 .date{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:8px}
-.km{float:right;font-size:13px;color:var(--muted);border:1px solid #2b3a55;border-radius:999px;padding:2px 10px}
+.km{float:right;font-size:15.7px;color:var(--muted);border:1px solid #2b3a55;border-radius:999px;padding:2px 10px}
 .day .stops{display:grid;gap:14px}
 .stop{display:block;background:var(--card);border:1px solid #22304a;border-radius:14px;overflow:hidden}
 .media{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#22304a}
 .media.one{grid-template-columns:1fr}
 .stop figure{margin:0;background:#0f1728}
 .stop img{width:100%;height:240px;object-fit:cover;display:block}
-.stop figcaption{font-size:10px;color:var(--muted);padding:3px 8px;background:#0f1728}
+.stop figcaption{font-size:12.7px;color:var(--muted);padding:3px 8px;background:#0f1728}
 .stop .body{padding:14px 16px}
-.stop .time{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}
-.stop h4{margin:2px 0 2px;font-size:17px}
-.stop .place{margin:0 0 6px;color:var(--muted);font-size:13px}
+.stop .time{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums;font-size:16.7px}
+.stop h4{margin:2px 0 2px;font-size:19.7px}
+.stop .place{margin:0 0 6px;color:var(--muted);font-size:15.7px}
 .stop.mini img{height:150px}
 .stop.mini .media .map{min-height:150px}
-.stop.mini h4{font-size:15.5px}
-.stop.mini .point{font-size:12.5px;color:#cfe0ff}
+.stop.mini h4{font-size:18.2px}
+.stop.mini .point{font-size:15.2px;color:#cfe0ff}
 .card .stops{display:grid;gap:14px;margin-bottom:8px}
 .todo{margin:10px 0 6px;padding:12px 14px;background:#0f1728;border:1px solid #22304a;border-radius:12px}
-.todo h5{margin:0 0 6px;font-size:14px;color:var(--accent)}
-.src{margin:2px 0 0;font-size:12px}.src a{color:var(--accent);opacity:.85}
-h5.grp{margin:20px 0 8px;font-size:14px;color:#9fb0cc;border-left:3px solid var(--accent);padding-left:8px}
-.point{margin:6px 0;font-size:14px;color:#cfe0ff}
-.tips{margin:8px 0 0;padding:8px 10px;border-left:3px solid var(--accent);background:#0f1728;border-radius:6px;font-size:13.5px}
+.todo h5{margin:0 0 6px;font-size:16.7px;color:var(--accent)}
+.src{margin:2px 0 0;font-size:14.7px}.src a{color:var(--accent);opacity:.85}
+h5.grp{margin:20px 0 8px;font-size:16.7px;color:#9fb0cc;border-left:3px solid var(--accent);padding-left:8px}
+.point{margin:6px 0;font-size:16.7px;color:#cfe0ff}
+.tips{margin:8px 0 0;padding:8px 10px;border-left:3px solid var(--accent);background:#0f1728;border-radius:6px;font-size:16.2px}
 .tips b{color:var(--accent)}
 .map iframe,.bigmap iframe{width:100%;border:0;display:block}
 .media .map{position:relative;min-height:240px}
 .media .map iframe{position:absolute;inset:0;width:100%;height:100%}
 .bigmap iframe{height:340px}
 .mapbar{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
-.btn{display:inline-block;background:var(--accent);color:#131a28;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;text-decoration:none}
-.rain{margin:6px 0 0;color:#8ec5ff;font-size:14px}
+.btn{display:inline-block;background:var(--accent);color:#131a28;font-weight:700;font-size:16.7px;padding:8px 14px;border-radius:999px;text-decoration:none}
+.rain{margin:6px 0 0;color:#8ec5ff;font-size:16.7px}
 .card{background:var(--card);border:1px solid #22304a;border-radius:14px;padding:16px 18px;margin:18px 0}
-.card h3{margin:0 0 10px;font-size:18px}
+.card h3{margin:0 0 10px;font-size:20.7px}
 .card.warn{border-color:#7a5a12;background:#241c07}
 .tiers{color:var(--accent);margin-bottom:10px;font-variant-numeric:tabular-nums}
-table{width:100%;border-collapse:collapse;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:16.7px}
 th,td{padding:7px 6px;border-bottom:1px solid #22304a;text-align:left}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 ul{margin:6px 0 0 18px;padding:0} li{margin:4px 0}
 a{color:#8ec5ff}
-h4.when{margin:16px 0 8px;font-size:15px;color:var(--accent)}
+h4.when{margin:16px 0 8px;font-size:17.7px;color:var(--accent)}
 ul.check{list-style:none;margin:0 0 8px;padding:0}
-ul.check li{position:relative;padding-left:24px;margin:6px 0;font-size:13.5px;line-height:1.55}
-ul.check li:before{content:"☐";position:absolute;left:2px;top:-1px;color:var(--accent);font-size:15px}
+ul.check li{position:relative;padding-left:24px;margin:6px 0;font-size:16.2px;line-height:1.55}
+ul.check li:before{content:"☐";position:absolute;left:2px;top:-1px;color:var(--accent);font-size:17.7px}
 ul.why{list-style:none;margin:8px 0 16px;padding:0}
-ul.why li{margin:6px 0;font-size:13px;color:#cfe0ff;line-height:1.55}
+ul.why li{margin:6px 0;font-size:15.7px;color:#cfe0ff;line-height:1.55}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
 .chip{display:flex;flex-direction:column;background:#0f1728;border:1px solid #22304a;border-radius:10px;padding:8px 12px;min-width:150px}
-.chip b{color:var(--accent);font-size:13.5px}
-.chip i{color:var(--muted);font-style:normal;font-size:11.5px}
-@media(max-width:620px){.media{grid-template-columns:1fr 1fr}.stop img{height:150px}.media .map{min-height:150px}.stop .body{padding:11px 12px}.stop h4{font-size:15.5px}.point{font-size:13px}.tips{font-size:12.5px}}
+.chip b{color:var(--accent);font-size:16.2px}
+.chip i{color:var(--muted);font-style:normal;font-size:14.2px}
+@media(max-width:620px){.media{grid-template-columns:1fr 1fr}.stop img{height:150px}.media .map{min-height:150px}.stop .body{padding:11px 12px}.stop h4{font-size:18.2px}.point{font-size:15.7px}.tips{font-size:15.2px}}
+@media(max-width:430px){.media{grid-template-columns:1fr}.stop img{height:210px}.media .map{min-height:180px}.wrap{padding:16px 12px}.stop .body{padding:13px 14px}}
 @media print{body{background:#fff;color:#111}.stop,.card{border-color:#ddd;background:#fff}}
 .flowsum{color:var(--accent);font-weight:600;margin:2px 0 12px;font-variant-numeric:tabular-nums}
 .flowline{position:relative;padding-left:26px}
 .flowline:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:#2b3a55}
 .node{position:relative;margin:14px 0}
 .dot{position:absolute;left:-26px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-sizing:border-box}
-.nd{font-size:14px;line-height:1.5}
-.dayno{display:inline-block;font-size:11px;color:var(--accent);border:1px solid #4a3c14;border-radius:4px;padding:0 5px;margin-right:6px}
+.nd{font-size:16.7px;line-height:1.5}
+.dayno{display:inline-block;font-size:13.7px;color:var(--accent);border:1px solid #4a3c14;border-radius:4px;padding:0 5px;margin-right:6px}
 .nd b{margin-right:6px}
-.kms{float:right;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.kms{float:right;color:var(--muted);font-size:14.7px;font-variant-numeric:tabular-nums}
 @media(max-width:620px){.kms{float:none;display:block;margin-top:2px}}
 </style></head><body><div class="wrap">
 <header><h1>ダナン・ホイアン 7泊8日（2026/12/25〜2027/1/1）</h1>
@@ -568,8 +569,8 @@ ul.why li{margin:6px 0;font-size:13px;color:#cfe0ff;line-height:1.55}
     <p class="tips"><b>おすすめ</b> レイトチェックアウトの可否をフロントに確認。液体物は預入荷物へ。</p>
   </div>
 </article><article class="stop">
-  <div class="media one">
-    
+  <div class="media">
+    <figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Da_Nang_beach_%2830595688867%29.jpg/960px-Da_Nang_beach_%2830595688867%29.jpg" alt="早めの夕食（年越し前）"><figcaption>Raita Futo from Tokyo, Japan / CC BY 2.0</figcaption></figure>
     <div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=16.052,108.247&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   </div>
   <div class="body">
@@ -598,8 +599,8 @@ ul.why li{margin:6px 0;font-size:13px;color:#cfe0ff;line-height:1.55}
   <p class="rain">☔ 雨なら: 該当なし（機内）。</p>
   <div class="todo"><h5>この日のやること</h5><ul class="check"><li>01:05 ダナン発 VN336（直行・4時間20分）</li><li>07:25 関西国際空港 着</li><li>元日なので入国審査は比較的空いている見込み</li></ul></div>
   <div class="stops"><article class="stop">
-  <div class="media one">
-    
+  <div class="media">
+    <figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Messy_airplane_seat.jpg/960px-Messy_airplane_seat.jpg" alt="VN336 ダナン発 → 関空へ"><figcaption>0hAerqplane / CC BY-SA 4.0</figcaption></figure>
     <div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=16.042579,108.197161&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   </div>
   <div class="body">
@@ -628,5 +629,5 @@ ul.why li{margin:6px 0;font-size:13px;color:#cfe0ff;line-height:1.55}
 <section class="card"><h3>リスクと対策</h3><ul><li><b>航空券は変更済み（VN337 12/25 / VN336 1/1 01:05発・304,674円）</b>（確認済み 2026-12-08）→ eチケット控えとBooking.comの変更完了メールを保存。受託手荷物の条件だけは予約内容で最終確認</li><li><b>ダナン4泊はRisemountが満室。取直しが必要</b>（2026-12-08）→ RUBY STAR／Dylan／Parosandから選んで予約。Parosandは無料キャンセル不可なので日程確定後に</li><li><b>ホイアンのホテルは12/16にカードへ自動請求</b>（2026-12-16）→ 12/16までに限度額を確認。無料キャンセルは12/17 23:59（現地時間）まで</li><li><b>ホテルの無料送迎バスは3日前までの事前予約が必要</b>（2026-12-22）→ 12/22までに便名VN337・到着13:05・2名を連絡</li><li><b>12/31は大晦日でハン川沿いが混雑、深夜1:05の便に乗る</b>（2026-12-31）→ 23:15にホテル出発。年越しのカウントダウンは空港か機内になる。荷造りは21:30までに</li><li><b>12月下旬のダナン・ホイアンは19〜24℃で雨の可能性</b>（全日）→ 薄手の上着と雨具。バーナーヒルズは霧で展望なしのことがある（市内観光に振替）</li><li><b>フエ日帰りは12/30。往復4時間＋観光3時間で戻りは19時頃</b>（2026-12-30）→ チャーター車を前日に手配（2名1,200,000VND前後）。翌12/31は移動なしの休息日にしたので、荷造りは31日の17時からで間に合う</li><li><b>ハン市場・夜市のランタン屋台・空港は観光地価格（地元の1.3〜2倍）</b>（買い物時）→ 乾物はチョーコン市場、麺はホイアン中央市場、ごま飴はドンバ市場かブランド直販、日用品はCo.opmartで。夜市のランタンは工房で買う</li></ul></section>
 <section class="card warn"><h3>未確認（出発前に公式で要確認）</h3><ul><li>受託手荷物の条件（Booking.com／ベトナム航空の予約内容で要確認）</li><li>ホテル送迎バスの予約状況（12/22までに要手配）</li><li>ドラゴンブリッジの火を噴くショーの実施日（週末のみ・大晦日は特別ダイヤの可能性）</li><li>ダナン4泊のホテルは未予約（3候補の価格は2026-12-08朝の調査値）</li><li>フエのチャーター車の相場と手配先（ホテル経由が確実）</li></ul></section>
 <section class="card"><h3>出典</h3><ul><li>航空券・ホテルの予約内容（VN337/VN336、HOTEL ROYAL HOI AN、Risemount Premier Resort Danang） — <a href="（2026-12-08 予約確認メール）">（2026-12-08 予約確認メール）</a>（2026-12-08）</li><li>ホイアン旧市街は夜間歩行者天国、ホテルは旧市街の端の川沿いで車が付けられる — <a href="（同行者からの共有情報）">（同行者からの共有情報）</a>（2026-12-08）</li><li>12月下旬のダナン・ホイアンは19〜24℃で雨の可能性あり — <a href="（同行者からの共有情報）">（同行者からの共有情報）</a>（2026-12-08）</li><li>各スポットの座標（Photon/OSM のジオコーディングで照合。ホテルは公式・予約サイトの表記） — <a href="https://photon.komoot.io/">https://photon.komoot.io/</a>（2026-12-08）</li><li>食事・土産スポットの実在・住所・価格・営業時間（ミシュランガイド、各店公式サイト、現地情報サイトで確認） — <a href="https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390">https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390</a>（2026-12-08）</li><li>変更後の航空券 304,674円（VN337 12/25 / VN336 1/1、2名）とダナン4泊の候補価格 — <a href="（2026-12-08 朝の調査・利用者提供）">（2026-12-08 朝の調査・利用者提供）</a>（2026-12-08）</li><li>航空券の変更が完了（VN337 12/25 9:30発 / VN336 1/1 01:05発、2名 304,674円） — <a href="（2026-12-08 予約変更・利用者確認）">（2026-12-08 予約変更・利用者確認）</a>（2026-12-08）</li></ul></section>
-<p style="color:#6d7f9c;font-size:12px;margin-top:30px">写真: Wikimedia Commons / 地図: Google Maps</p>
+<p style="color:#6d7f9c;font-size:14.7px;margin-top:30px">写真: Wikimedia Commons / 地図: Google Maps</p>
 </div></body></html>
