@@ -1,0 +1,154 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旅程</title>
+<style>
+:root{--bg:#0b1220;--card:#141d2f;--ink:#e8eefc;--muted:#9fb0cc;--accent:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18.7px/1.65 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 80px}
+header h1{margin:0 0 6px;font-size:32.7px;letter-spacing:.02em}
+header p{margin:0;color:var(--muted)}
+h3{margin:34px 0 12px;font-size:22.7px}
+.date{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:8px}
+.km{float:right;font-size:15.7px;color:var(--muted);border:1px solid #2b3a55;border-radius:999px;padding:2px 10px}
+.day .stops{display:grid;gap:14px}
+.stop{display:block;background:var(--card);border:1px solid #22304a;border-radius:14px;overflow:hidden}
+.media{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#22304a}
+.media.one{grid-template-columns:1fr}
+.stop figure{margin:0;background:#0f1728}
+.stop img{width:100%;height:240px;object-fit:cover;display:block}
+.stop figcaption{font-size:12.7px;color:var(--muted);padding:3px 8px;background:#0f1728}
+.stop .body{padding:14px 16px}
+.stop .time{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums;font-size:16.7px}
+.stop h4{margin:2px 0 2px;font-size:19.7px}
+.stop .place{margin:0 0 6px;color:var(--muted);font-size:15.7px}
+.stop.mini img{height:150px}
+.stop.mini .media .map{min-height:150px}
+.stop.mini h4{font-size:18.2px}
+.stop.mini .point{font-size:15.2px;color:#cfe0ff}
+.card .stops{display:grid;gap:14px;margin-bottom:8px}
+.todo{margin:10px 0 6px;padding:12px 14px;background:#0f1728;border:1px solid #22304a;border-radius:12px}
+.todo h5{margin:0 0 6px;font-size:16.7px;color:var(--accent)}
+.src{margin:2px 0 0;font-size:14.7px}.src a{color:var(--accent);opacity:.85}
+h5.grp{margin:20px 0 8px;font-size:16.7px;color:#9fb0cc;border-left:3px solid var(--accent);padding-left:8px}
+.point{margin:6px 0;font-size:16.7px;color:#cfe0ff}
+.tips{margin:8px 0 0;padding:8px 10px;border-left:3px solid var(--accent);background:#0f1728;border-radius:6px;font-size:16.2px}
+.tips b{color:var(--accent)}
+.map iframe,.bigmap iframe{width:100%;border:0;display:block}
+.media .map{position:relative;min-height:240px}
+.media .map iframe{position:absolute;inset:0;width:100%;height:100%}
+.bigmap iframe{height:340px}
+.mapbar{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+.btn{display:inline-block;background:var(--accent);color:#131a28;font-weight:700;font-size:16.7px;padding:8px 14px;border-radius:999px;text-decoration:none}
+.rain{margin:6px 0 0;color:#8ec5ff;font-size:16.7px}
+.card{background:var(--card);border:1px solid #22304a;border-radius:14px;padding:16px 18px;margin:18px 0}
+.card h3{margin:0 0 10px;font-size:20.7px}
+.card.warn{border-color:#7a5a12;background:#241c07}
+.tiers{color:var(--accent);margin-bottom:10px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:16.7px}
+th,td{padding:7px 6px;border-bottom:1px solid #22304a;text-align:left}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+ul{margin:6px 0 0 18px;padding:0} li{margin:4px 0}
+a{color:#8ec5ff}
+h4.when{margin:16px 0 8px;font-size:17.7px;color:var(--accent)}
+ul.check{list-style:none;margin:0 0 8px;padding:0}
+ul.check li{position:relative;padding-left:24px;margin:6px 0;font-size:16.2px;line-height:1.55}
+ul.check li:before{content:"☐";position:absolute;left:2px;top:-1px;color:var(--accent);font-size:17.7px}
+ul.why{list-style:none;margin:8px 0 16px;padding:0}
+ul.why li{margin:6px 0;font-size:15.7px;color:#cfe0ff;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chip{display:flex;flex-direction:column;background:#0f1728;border:1px solid #22304a;border-radius:10px;padding:8px 12px;min-width:150px}
+.chip b{color:var(--accent);font-size:16.2px}
+.chip i{color:var(--muted);font-style:normal;font-size:14.2px}
+@media(max-width:620px){.media{grid-template-columns:1fr 1fr}.stop img{height:150px}.media .map{min-height:150px}.stop .body{padding:11px 12px}.stop h4{font-size:18.2px}.point{font-size:15.7px}.tips{font-size:15.2px}}
+@media(max-width:430px){.media{grid-template-columns:1fr}.stop img{height:210px}.media .map{min-height:180px}.wrap{padding:16px 12px}.stop .body{padding:13px 14px}}
+@media print{body{background:#fff;color:#111}.stop,.card{border-color:#ddd;background:#fff}}
+.flowsum{color:var(--accent);font-weight:600;margin:2px 0 12px;font-variant-numeric:tabular-nums}
+.flowline{position:relative;padding-left:26px}
+.flowline:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:#2b3a55}
+.node{position:relative;margin:14px 0}
+.dot{position:absolute;left:-26px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-sizing:border-box}
+.nd{font-size:16.7px;line-height:1.5}
+.dayno{display:inline-block;font-size:13.7px;color:var(--accent);border:1px solid #4a3c14;border-radius:4px;padding:0 5px;margin-right:6px}
+.nd b{margin-right:6px}
+.kms{float:right;color:var(--muted);font-size:14.7px;font-variant-numeric:tabular-nums}
+@media(max-width:620px){.kms{float:none;display:block;margin-top:2px}}
+</style><style>a{word-break:break-all;overflow-wrap:anywhere}table{width:100%}img{max-width:100%}</style></head><body><div class="wrap">
+<header><h1>旅程</h1>
+<p>2日間 / 3スポット / 走行 0km</p></header>
+<section class="card flow"><h3>旅程概要</h3><div class="flowsum">2日間 ・ 走行 0 km ・ 113,900 円（標準）</div><div class="flowline"><div class="node"><span class="dot"></span><div class="nd"><span class="dayno">DAY 1</span><b>12/15（火）仮日程</b> 梅田13:00発 → 嵐山で川と湯に沈む</div></div><div class="node"><span class="dot"></span><div class="nd"><span class="dayno">DAY 2</span><b>12/16（水）仮日程</b> 朝風呂 → 竹林 → 湯どうふで締める</div></div></div></section>
+<section class="card"><h3>旅費</h3>
+<div class="tiers">節約 82,092 / 標準 113,900 / ゆったり 150,252 JPY</div>
+<div class="tiers">1人あたり 56,950 円 ・ 1日あたり 56,950 円 ・ 1人1日 28,475 円</div><div class="muted">前提: 2名 / 2日 / 1泊 ・ 換算 為替なし</div>
+<table><thead><tr><th>項目</th><th class="num">数量</th><th class="num">金額</th><th>備考</th></tr></thead><tbody><tr><td>宿泊（露天付き・1泊2食）</td><td class="num">1.0</td><td class="num">78,000</td><td>渡月亭 平日・露天付き客室（目安）</td></tr><tr><td>電車往復（梅田↔嵐山）</td><td class="num">2.0</td><td class="num">1,600</td><td>阪急 梅田→嵐山 片道400円／約50分</td></tr><tr><td>エステ60分×2</td><td class="num">2.0</td><td class="num">20,000</td><td>嵐山のリラクゼーション</td></tr><tr><td>2日目の昼食（湯どうふ）</td><td class="num">2.0</td><td class="num">6,000</td><td>竹むら 湯どうふコース</td></tr><tr><td>土産</td><td class="num">2.0</td><td class="num">4,000</td><td>老松の和菓子・ちりめん山椒</td></tr><tr><td>入湯税</td><td class="num">2.0</td><td class="num">300</td><td>現地払い</td></tr><tr><td>予備費</td><td class="num">2.0</td><td class="num">4,000</td><td>喫茶・拝観料・予備</td></tr></tbody></table></section>
+<section class="card"><h3>宿の候補（嵐山）</h3><table><thead><tr><th>宿</th><th class="num">1泊2食（2名）</th><th class="num">総額（2名）</th><th>特徴</th></tr></thead><tbody><tr><td>渡月亭</td><td class="num">78,000</td><td class="num">113,900</td><td>露天付き客室（碧川閣）／渡月橋たもと。本命</td></tr><tr><td>嵐山温泉 花筏</td><td class="num">62,000</td><td class="num">97,900</td><td>温泉風呂付客室あり。川沿い</td></tr><tr><td>京都 嵐山温泉 花伝抄</td><td class="num">48,000</td><td class="num">83,900</td><td>半露天付きデラックス。コスパ良し</td></tr></tbody></table><p class="muted">総額は 宿泊（露天付き）×1泊 ＋ 電車往復 ＋ エステ ＋ 昼食・土産・予備費。空室と実額は予約画面で確定。</p></section>
+
+<section class="card"><h3>事前確認・準備チェックリスト</h3><p class="muted">6段階 / 18項目</p><h4 class="when">3週間前</h4><ul class="check"><li>休みの候補日を決める（平日・12/25まで）</li><li>露天付きの部屋（碧川閣）を予約。部屋名まで指定</li><li>竹むらの営業日を確認（休みの日あり）</li></ul><h4 class="when">1週間前</h4><ul class="check"><li>嵐山の紅葉終わり＝人の減り方を確認</li><li>部屋露天の有無・禁煙を再確認</li><li>阪急の時刻表を確認（梅田13:00／嵐山14:00）</li></ul><h4 class="when">前日</h4><ul class="check"><li>荷物は小さく</li><li>現金（寺社・土産物店は現金のみあり）</li><li>歩きやすい靴（石畳・砂利）</li></ul><h4 class="when">当日</h4><ul class="check"><li>嵐山駅から宿まで徒歩10分。荷物は先に預ける</li><li>竹林は人が引く時間に</li><li>入湯税は現地払い</li></ul><h4 class="when">2日目</h4><ul class="check"><li>朝風呂は9:30〜</li><li>11:00 チェックアウト・荷物預け</li><li>竹むらは開店直後か13時以降</li><li>14:00の電車で帰る</li></ul><h4 class="when">帰宅後</h4><ul class="check"><li>写真と領収書を共有</li><li>感想を1行メモ</li></ul></section>
+<div class="bigmap"><iframe loading="lazy" src="https://maps.google.com/maps?q=35.0136,135.6756&z=9&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="mapbar"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=35.01107,135.67743&amp;destination=35.0169,135.6716&amp;travelmode=driving&amp;waypoints=35.01287%2C135.67776" target="_blank" rel="noopener">Googleマップでルートを開く ↗</a></div></div>
+<section class="day">
+  <h3><span class="date">12/15（火）仮日程</span> 梅田13:00発 → 嵐山で川と湯に沈む </h3>
+  <p class="rain">☔ 雨なら: 雨なら竹林と天龍寺を外し、部屋露天と渡月橋の見える喫茶だけに。</p>
+  <div class="todo"><h5>この日のやること</h5><ul class="check"><li>12:50 阪急梅田駅 3階改札（嵐山行きは桂で乗換なしの直通もあり）</li><li>13:00 阪急 梅田発 → 13:50 嵐山着（400円・約50分）</li><li>14:00 渡月亭に荷物を預ける</li><li>14:15 渡月橋を渡ってベンチで10分</li><li>15:00 チェックイン。露天付きの部屋へ</li><li>15:20 部屋露天で90分</li><li>17:00 大浴場（嵐山温泉）で1回</li><li>18:30 部屋食。湯どうふと季節の椀</li><li>20:00 浴衣に羽織りで渡月橋へ15分（冬は人が引く）</li><li>21:00 戻って最後の風呂 → 23:30 就寝</li></ul></div>
+  <div class="stops"><article class="stop">
+  <div class="media">
+    <figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Arashiyama-nakaoshita-ch%C5%8DIMG_20241014_161837_01.jpg/960px-Arashiyama-nakaoshita-ch%C5%8DIMG_20241014_161837_01.jpg" alt="渡月亭（泊）"><figcaption>経済特区 / CC0</figcaption></figure>
+    <div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=35.01107,135.67743&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+  <div class="body">
+    <div class="time"></div>
+    <h4>渡月亭（泊）</h4>
+    <p class="place">京都市右京区嵯峨天龍寺芒ノ馬場町</p>
+    <p class="point">渡月橋のたもとの老舗。川と山を眺める部屋露天で、京都の喧騒から切り離される。</p>
+    <p class="tips"><b>おすすめ</b> 露天付きは「碧川閣」側。予約時に部屋名まで指定。紅葉期は終わるが12月は比較的空く。</p>
+  </div>
+</article><article class="stop">
+  <div class="media">
+    <figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Arashiyama_Togetsukyo_Kyoto.jpg/1280px-Arashiyama_Togetsukyo_Kyoto.jpg" alt="渡月橋"><figcaption>Rakuten0708 / CC BY-SA 4.0</figcaption></figure>
+    <div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=35.01287,135.67776&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+  <div class="body">
+    <div class="time"></div>
+    <h4>渡月橋</h4>
+    <p class="place">嵐山 渡月橋</p>
+    <p class="point">橋の上から見る川と山の稜線が、嵐山のいちばん良いところ。</p>
+    <p class="tips"><b>おすすめ</b> 日没後は人通りが半分以下。20時台が狙い目。橋は車道と歩道が分かれている。</p>
+  </div>
+</article></div>
+  <h5 class="grp">この日の食事</h5><div class="stops"><article class="stop mini"><div class="media"><figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Arashiyama-nakaoshita-ch%C5%8DIMG_20241014_161837_01.jpg/960px-Arashiyama-nakaoshita-ch%C5%8DIMG_20241014_161837_01.jpg" alt="渡月亭 部屋食"><figcaption>経済特区 / CC0</figcaption></figure><div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=35.01107,135.67743&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div><div class="body"><h4>渡月亭 部屋食</h4><p class="place">嵐山・渡月亭 ・ 湯どうふと会席 / 宿代に含む / 18:00〜／18:30〜</p><p class="point">移動後に外へ出ずに食べられる。川を見ながら、量を調整できる。</p></div></article></div><h5 class="grp">この日の宿</h5><div class="stops"><article class="stop mini"><div class="media"><figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Arashiyama-nakaoshita-ch%C5%8DIMG_20241014_161837_01.jpg/960px-Arashiyama-nakaoshita-ch%C5%8DIMG_20241014_161837_01.jpg" alt="渡月亭"><figcaption>経済特区 / CC0</figcaption></figure><div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=35.01107,135.67743&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div><div class="body"><h4>渡月亭</h4><p class="place">嵐山・渡月橋たもと ・ 2名1泊2食 78,000円前後（平日・露天付き） / あり（今回は不要）</p><p class="point">川と山が目の前。露天付きは碧川閣。</p></div></article><article class="stop mini"><div class="media"><figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Saganakanoshimacho%2C_Ukyo_Ward%2C_Kyoto%2C_Kyoto_Prefecture_616-8383%2C_Japan_-_panoramio_%281%29.jpg/960px-Saganakanoshimacho%2C_Ukyo_Ward%2C_Kyoto%2C_Kyoto_Prefecture_616-8383%2C_Japan_-_panoramio_%281%29.jpg" alt="嵐山温泉 花筏"><figcaption>::::=UT=:::: / CC BY-SA 3.0</figcaption></figure><div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=35.0121,135.6776&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div><div class="body"><h4>嵐山温泉 花筏</h4><p class="place">嵐山・川沿い ・ 2名1泊2食 62,000円前後 / あり</p><p class="point">温泉風呂付客室あり。渡月橋まで徒歩3分。</p></div></article><article class="stop mini"><div class="media"><figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/20160402_Arashiyama_1846_%2826102151024%29.jpg/960px-20160402_Arashiyama_1846_%2826102151024%29.jpg" alt="京都 嵐山温泉 花伝抄"><figcaption>Ray Swi-hymn from Sijhih-Taipei, Taiwan / CC BY-SA 2.0</figcaption></figure><div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=35.0147,135.6768&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div><div class="body"><h4>京都 嵐山温泉 花伝抄</h4><p class="place">嵐山・天龍寺前 ・ 2名1泊2食 48,000円前後 / あり</p><p class="point">半露天付きのデラックス。価格を抑えたい時の現実解。</p></div></article></div>
+</section><section class="day">
+  <h3><span class="date">12/16（水）仮日程</span> 朝風呂 → 竹林 → 湯どうふで締める </h3>
+  <p class="rain">☔ 雨なら: 雨なら竹林を飛ばし、竹むらの予約を早めて屋内でゆっくり。</p>
+  <div class="todo"><h5>この日のやること</h5><ul class="check"><li>09:30 起床</li><li>09:45 朝風呂</li><li>10:30 朝食</li><li>11:00 チェックアウト（荷物預け）</li><li>11:20 竹林の小径（徒歩12分）</li><li>12:10 湯どうふ 竹むら</li><li>13:40 土産を買って嵐山駅へ</li><li>14:00 阪急 嵐山発 → 14:50 梅田着</li></ul></div>
+  <div class="stops"><article class="stop">
+  <div class="media">
+    <figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Bamboo_Forest%2C_Arashiyama%2C_Kyoto%2C_Japan.jpg/1280px-Bamboo_Forest%2C_Arashiyama%2C_Kyoto%2C_Japan.jpg" alt="竹林の小径"><figcaption>Basile Morin / CC BY-SA 4.0</figcaption></figure>
+    <div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=35.0169,135.6716&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+  <div class="body">
+    <div class="time"></div>
+    <h4>竹林の小径</h4>
+    <p class="place">嵐山 嵯峨野</p>
+    <p class="point">竹の音と光。歩くだけで呼吸が深くなる区間。</p>
+    <p class="tips"><b>おすすめ</b> 9時前は混む。11時台の後半は団体が引いて空く。野宮神社側から入ると人が少ない。</p>
+  </div>
+</article><article class="stop">
+  <div class="media">
+    <figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Yud%C5%8Dfu_001.jpg/1280px-Yud%C5%8Dfu_001.jpg" alt="湯どうふ 竹むら"><figcaption>Flickr user cobacco(hiro kobashi) / CC BY 2.0</figcaption></figure>
+    
+  </div>
+  <div class="body">
+    <div class="time"></div>
+    <h4>湯どうふ 竹むら</h4>
+    <p class="place">嵐山 天龍寺前</p>
+    <p class="point">森嘉の豆腐を使う湯どうふ。胃に優しく、移動の前にちょうどいい。</p>
+    <p class="tips"><b>おすすめ</b> 12時台は待つ。開店直後か13時以降。コースは1つ下のグレードで十分。</p>
+  </div>
+</article></div>
+  <h5 class="grp">この日の食事</h5><div class="stops"><article class="stop mini"><div class="media one"></div><div class="body"><h4>湯どうふ 竹むら</h4><p class="place">嵐山・天龍寺前 ・ 湯どうふコース / 3,000〜4,500円 / 11:00〜19:00頃（水曜休みの場合あり）</p><p class="point">森嘉の豆腐。胃に優しく、帰りの電車で眠れる。</p></div></article></div><h5 class="grp">この日買える土産</h5><div class="stops"><article class="stop mini"><div class="media one"><figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Sabo_Oimatsu_%E8%80%81%E6%9D%BE%E5%B5%90%E5%B1%B1%E5%BA%97_-_panoramio.jpg/960px-Sabo_Oimatsu_%E8%80%81%E6%9D%BE%E5%B5%90%E5%B1%B1%E5%BA%97_-_panoramio.jpg" alt="老松の和菓子"><figcaption>lienyuan lee / CC BY 3.0</figcaption></figure></div><div class="body"><h4>老松の和菓子</h4><p class="place">嵐山店 ・ 1,500〜2,500円</p><p class="point">日持ち短め。当日〜2日で食べる。</p></div></article><article class="stop mini"><div class="media one"></div><div class="body"><h4>ちりめん山椒</h4><p class="place">嵐山の土産物店 ・ 800〜1,400円</p><p class="point">要冷蔵のものは避ける。常温品を選ぶ。</p></div></article></div>
+</section>
+<section class="card"><h3>ソウルフード（外せない6品）</h3><div class="stops"><article class="stop mini"><div class="media one"><figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Yud%C5%8Dfu_001.jpg/1280px-Yud%C5%8Dfu_001.jpg" alt="湯どうふ"><figcaption>Flickr user cobacco(hiro kobashi) / CC BY 2.0</figcaption></figure></div><div class="body"><h4>湯どうふ</h4><p class="place">昆布出汁で豆腐だけを煮る。京都の冬の定番。</p><p class="point"></p></div></article><article class="stop mini"><div class="media"><figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Arashiyama_Togetsukyo_Kyoto.jpg/1280px-Arashiyama_Togetsukyo_Kyoto.jpg" alt="渡月橋"><figcaption>Rakuten0708 / CC BY-SA 4.0</figcaption></figure><div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=35.01287,135.67776&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div><div class="body"><h4>渡月橋</h4><p class="place">橋そのものが嵐山の象徴。朝と夜で表情が変わる。</p><p class="point"></p></div></article><article class="stop mini"><div class="media"><figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Bamboo_Forest%2C_Arashiyama%2C_Kyoto%2C_Japan.jpg/1280px-Bamboo_Forest%2C_Arashiyama%2C_Kyoto%2C_Japan.jpg" alt="竹林の小径"><figcaption>Basile Morin / CC BY-SA 4.0</figcaption></figure><div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=35.0169,135.6716&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div><div class="body"><h4>竹林の小径</h4><p class="place">竹の音を聴く場所。人が少ない時間に。</p><p class="point"></p></div></article><article class="stop mini"><div class="media one"><figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Nishin_soba_by_woinary_in_Tsubame-Sanjo_Station%2C_Nigata.jpg/960px-Nishin_soba_by_woinary_in_Tsubame-Sanjo_Station%2C_Nigata.jpg" alt="にしん蕎麦"><figcaption>woinary / CC BY-SA 2.0</figcaption></figure></div><div class="body"><h4>にしん蕎麦</h4><p class="place">京都の冬の蕎麦。甘く煮た身をのせて。</p><p class="point"></p></div></article><article class="stop mini"><div class="media one"><figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Suguki.jpg/960px-Suguki.jpg" alt="京漬物"><figcaption>農林水産省 / CC BY 4.0</figcaption></figure></div><div class="body"><h4>京漬物</h4><p class="place">千枚漬け・すぐき。12月が旬。</p><p class="point"></p></div></article><article class="stop mini"><div class="media one"><figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/6/69/Arashiyama_Onsen_01.jpg" alt="嵐山温泉"><figcaption>いぬっころ / CC BY-SA 2.0</figcaption></figure></div><div class="body"><h4>嵐山温泉</h4><p class="place">弱アルカリ性のとろみ湯。肌がしっとりする。</p><p class="point"></p></div></article></div></section>
+<section class="card"><h3>リスクと対策</h3><ul><li><b>日中は観光客でいっぱい</b>（散策の時間帯）→ 散策は朝11時台か夜20時以降に寄せる。日中は部屋に戻る</li><li><b>12月下旬は年末料金</b>（日程）→ 12/25までに泊まる。嵐山は年末に一気に上がる</li><li><b>露天付きの部屋が少ない</b>（予約）→ 碧川閣の露天付きは数室。2〜3週間前に押さえる</li><li><b>竹林の混雑</b>（2日目午前）→ 野宮神社側から入る。それでも混むなら省略して喫茶へ</li></ul></section>
+<section class="card warn"><h3>未確認（出発前に公式で要確認）</h3><ul><li>宿の料金は平日・2食付・露天付きの目安。空室は未確認</li><li>渡月亭の送迎・荷物預かりの可否は未確認</li><li>竹むらの営業時間・予約可否は当日確認</li><li>年末の交通規制・混雑は未確認</li></ul></section>
+<section class="card"><h3>出典</h3><ul><li>渡月亭 露天風呂付客室（Yahoo!トラベル 嵐山温泉） — <a href="https://travel.yahoo.co.jp/onsen/260050/acr262144/ranking/">https://travel.yahoo.co.jp/onsen/260050/acr262144/ranking/</a>（2026-12-11）</li><li>嵐山温泉 彩四季の宿 花筏 公式 — <a href="https://www.hanaikada.co.jp/">https://www.hanaikada.co.jp/</a>（2026-12-11）</li><li>湯どうふ 竹むら 公式 — <a href="https://www.yudouhutakemura.com/">https://www.yudouhutakemura.com/</a>（2026-12-11）</li><li>阪急電鉄 梅田—嵐山（約50分・400円） — <a href="https://www.hankyu.co.jp/">https://www.hankyu.co.jp/</a>（2026-12-11）</li></ul></section>
+<p style="color:#6d7f9c;font-size:14.7px;margin-top:30px">写真: Wikimedia Commons / 地図: Google Maps</p>
+</div></body></html>

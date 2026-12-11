@@ -1,0 +1,178 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旅程</title>
+<style>
+:root{--bg:#0b1220;--card:#141d2f;--ink:#e8eefc;--muted:#9fb0cc;--accent:#f0b429}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18.7px/1.65 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 80px}
+header h1{margin:0 0 6px;font-size:32.7px;letter-spacing:.02em}
+header p{margin:0;color:var(--muted)}
+h3{margin:34px 0 12px;font-size:22.7px}
+.date{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:8px}
+.km{float:right;font-size:15.7px;color:var(--muted);border:1px solid #2b3a55;border-radius:999px;padding:2px 10px}
+.day .stops{display:grid;gap:14px}
+.stop{display:block;background:var(--card);border:1px solid #22304a;border-radius:14px;overflow:hidden}
+.media{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#22304a}
+.media.one{grid-template-columns:1fr}
+.stop figure{margin:0;background:#0f1728}
+.stop img{width:100%;height:240px;object-fit:cover;display:block}
+.stop figcaption{font-size:12.7px;color:var(--muted);padding:3px 8px;background:#0f1728}
+.stop .body{padding:14px 16px}
+.stop .time{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums;font-size:16.7px}
+.stop h4{margin:2px 0 2px;font-size:19.7px}
+.stop .place{margin:0 0 6px;color:var(--muted);font-size:15.7px}
+.stop.mini img{height:150px}
+.stop.mini .media .map{min-height:150px}
+.stop.mini h4{font-size:18.2px}
+.stop.mini .point{font-size:15.2px;color:#cfe0ff}
+.card .stops{display:grid;gap:14px;margin-bottom:8px}
+.todo{margin:10px 0 6px;padding:12px 14px;background:#0f1728;border:1px solid #22304a;border-radius:12px}
+.todo h5{margin:0 0 6px;font-size:16.7px;color:var(--accent)}
+.src{margin:2px 0 0;font-size:14.7px}.src a{color:var(--accent);opacity:.85}
+h5.grp{margin:20px 0 8px;font-size:16.7px;color:#9fb0cc;border-left:3px solid var(--accent);padding-left:8px}
+.point{margin:6px 0;font-size:16.7px;color:#cfe0ff}
+.tips{margin:8px 0 0;padding:8px 10px;border-left:3px solid var(--accent);background:#0f1728;border-radius:6px;font-size:16.2px}
+.tips b{color:var(--accent)}
+.map iframe,.bigmap iframe{width:100%;border:0;display:block}
+.media .map{position:relative;min-height:240px}
+.media .map iframe{position:absolute;inset:0;width:100%;height:100%}
+.bigmap iframe{height:340px}
+.mapbar{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+.btn{display:inline-block;background:var(--accent);color:#131a28;font-weight:700;font-size:16.7px;padding:8px 14px;border-radius:999px;text-decoration:none}
+.rain{margin:6px 0 0;color:#8ec5ff;font-size:16.7px}
+.card{background:var(--card);border:1px solid #22304a;border-radius:14px;padding:16px 18px;margin:18px 0}
+.card h3{margin:0 0 10px;font-size:20.7px}
+.card.warn{border-color:#7a5a12;background:#241c07}
+.tiers{color:var(--accent);margin-bottom:10px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:16.7px}
+th,td{padding:7px 6px;border-bottom:1px solid #22304a;text-align:left}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+ul{margin:6px 0 0 18px;padding:0} li{margin:4px 0}
+a{color:#8ec5ff}
+h4.when{margin:16px 0 8px;font-size:17.7px;color:var(--accent)}
+ul.check{list-style:none;margin:0 0 8px;padding:0}
+ul.check li{position:relative;padding-left:24px;margin:6px 0;font-size:16.2px;line-height:1.55}
+ul.check li:before{content:"☐";position:absolute;left:2px;top:-1px;color:var(--accent);font-size:17.7px}
+ul.why{list-style:none;margin:8px 0 16px;padding:0}
+ul.why li{margin:6px 0;font-size:15.7px;color:#cfe0ff;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chip{display:flex;flex-direction:column;background:#0f1728;border:1px solid #22304a;border-radius:10px;padding:8px 12px;min-width:150px}
+.chip b{color:var(--accent);font-size:16.2px}
+.chip i{color:var(--muted);font-style:normal;font-size:14.2px}
+@media(max-width:620px){.media{grid-template-columns:1fr 1fr}.stop img{height:150px}.media .map{min-height:150px}.stop .body{padding:11px 12px}.stop h4{font-size:18.2px}.point{font-size:15.7px}.tips{font-size:15.2px}}
+@media(max-width:430px){.media{grid-template-columns:1fr}.stop img{height:210px}.media .map{min-height:180px}.wrap{padding:16px 12px}.stop .body{padding:13px 14px}}
+@media print{body{background:#fff;color:#111}.stop,.card{border-color:#ddd;background:#fff}}
+.flowsum{color:var(--accent);font-weight:600;margin:2px 0 12px;font-variant-numeric:tabular-nums}
+.flowline{position:relative;padding-left:26px}
+.flowline:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:#2b3a55}
+.node{position:relative;margin:14px 0}
+.dot{position:absolute;left:-26px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-sizing:border-box}
+.nd{font-size:16.7px;line-height:1.5}
+.dayno{display:inline-block;font-size:13.7px;color:var(--accent);border:1px solid #4a3c14;border-radius:4px;padding:0 5px;margin-right:6px}
+.nd b{margin-right:6px}
+.kms{float:right;color:var(--muted);font-size:14.7px;font-variant-numeric:tabular-nums}
+@media(max-width:620px){.kms{float:none;display:block;margin-top:2px}}
+</style><style>a{word-break:break-all;overflow-wrap:anywhere}table{width:100%}img{max-width:100%}</style></head><body><div class="wrap">
+<header><h1>旅程</h1>
+<p>2日間 / 6スポット / 走行 0km</p></header>
+<section class="card flow"><h3>旅程概要</h3><div class="flowsum">2日間 ・ 走行 0 km ・ 118,900 円（標準）</div><div class="flowline"><div class="node"><span class="dot"></span><div class="nd"><span class="dayno">DAY 1</span><b>12/15（火）仮日程</b> 梅田13:50発 → 有馬で湯に沈む</div></div><div class="node"><span class="dot"></span><div class="nd"><span class="dayno">DAY 2</span><b>12/16（水）仮日程</b> 朝風呂 → 金の湯 → 13:00台に帰宅</div></div></div></section>
+<section class="card"><h3>旅費</h3>
+<div class="tiers">節約 85,692 / 標準 118,900 / ゆったり 156,852 JPY</div>
+<div class="tiers">1人あたり 59,450 円 ・ 1日あたり 59,450 円 ・ 1人1日 29,725 円</div><div class="muted">前提: 2名 / 2日 / 1泊 ・ 換算 為替なし</div>
+<table><thead><tr><th>項目</th><th class="num">数量</th><th class="num">金額</th><th>備考</th></tr></thead><tbody><tr><td>宿泊（露天付き・1泊2食）</td><td class="num">1.0</td><td class="num">82,000</td><td>竹取亭円山 平日・露天付き客室（目安）</td></tr><tr><td>高速バス往復（梅田↔有馬）</td><td class="num">2.0</td><td class="num">5,600</td><td>阪急観光バス 片道1,400円／約55分</td></tr><tr><td>宿の送迎</td><td class="num">1.0</td><td class="num">0</td><td>到着後電話・予約不要・無料</td></tr><tr><td>エステ60分×2</td><td class="num">2.0</td><td class="num">20,000</td><td>到着後すぐの枠を宿に依頼</td></tr><tr><td>2日目の昼食</td><td class="num">2.0</td><td class="num">4,000</td><td>手打ち蕎麦</td></tr><tr><td>土産</td><td class="num">2.0</td><td class="num">3,000</td><td>炭酸せんべい・山椒</td></tr><tr><td>入湯税</td><td class="num">2.0</td><td class="num">300</td><td>現地払い</td></tr><tr><td>予備費</td><td class="num">2.0</td><td class="num">4,000</td><td>喫茶・自販機・予備</td></tr></tbody></table></section>
+<section class="card"><h3>宿の候補（有馬温泉）</h3><table><thead><tr><th>宿</th><th class="num">1泊2食（2名）</th><th class="num">総額（2名）</th><th>特徴</th></tr></thead><tbody><tr><td>竹取亭円山</td><td class="num">82,000</td><td class="num">118,900</td><td>露天付き客室／貸切4つ無料／送迎無料。本命</td></tr><tr><td>中の坊瑞苑</td><td class="num">129,000</td><td class="num">165,900</td><td>金泉・銀泉の露天付き貴賓室。特別な日用</td></tr><tr><td>メルヴェール有馬</td><td class="num">45,000</td><td class="num">81,900</td><td>駅から徒歩2分。部屋露天なし・コスパ重視</td></tr></tbody></table><p class="muted">総額は 宿泊（露天付き）×1泊 ＋ バス往復 ＋ エステ ＋ 昼食・土産・予備費。空室と実額は予約画面で確定。</p></section>
+
+<section class="card"><h3>事前確認・準備チェックリスト</h3><p class="muted">7段階 / 24項目</p><h4 class="when">3週間前（これが一番大事）</h4><ul class="check"><li>休みの候補日を2つ決める（火・水が最安／12/26以降は外す）</li><li>露天付き客室の空室を確認して予約（平日でも数が少ない）</li><li>宿に「到着後すぐのエステ枠」を依頼</li><li>阪急観光バスの時刻を確認（梅田13:50／12:50も候補）</li></ul><h4 class="when">1週間前</h4><ul class="check"><li>宿へ到着便の時刻を連絡（送迎の電話番号 078-904-0631 を控える）</li><li>部屋露天の有無・禁煙・食事処（部屋食か会場か）を再確認</li><li>雨予報なら散歩を減らす前提で、部屋露天を長めに取れるか相談</li></ul><h4 class="when">前日</h4><ul class="check"><li>荷物は小さく：着替え1組・下着・スキンケア・充電器・マスク</li><li>化粧落としと保湿は宿のアメニティを確認（無ければ持参）</li><li>現金を多めに（温泉街は現金のみの店あり）</li><li>スマホの「通知オフ」を設定しておく</li></ul><h4 class="when">当日（出発前）</h4><ul class="check"><li>阪急三番街バスターミナル（B1）の乗り場を確認</li><li>酔い止め（バス55分・山道）</li><li>宿に到着予定時刻を電話</li></ul><h4 class="when">現地1日目</h4><ul class="check"><li>15:10 チェックイン、まず部屋露天</li><li>貸切露天の予約表を確認して1枠押さえる</li><li>入湯税（150円/人）は現地払い</li><li>風呂は15分×3セットまで。水分を取る</li></ul><h4 class="when">現地2日目</h4><ul class="check"><li>朝風呂は9:30〜10:15（団体と重ならない）</li><li>11:00 チェックアウト、荷物はフロント預け</li><li>金の湯の休館日を朝に確認</li><li>13:50のバスに乗るなら13:20にバス停へ</li></ul><h4 class="when">帰宅後</h4><ul class="check"><li>領収書と写真を共有（次回の比較用）</li><li>感想を1行メモ（部屋露天の温度・食事の量）</li></ul></section>
+<div class="bigmap"><iframe loading="lazy" src="https://maps.google.com/maps?q=34.7961,135.2495&z=9&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="mapbar"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.79531,135.25224&amp;destination=34.7967,135.2487&amp;travelmode=driving&amp;waypoints=34.79679%2C135.24793%7C34.79489%2C135.25044%7C34.79679%2C135.24793%7C34.79584%2C135.24952" target="_blank" rel="noopener">Googleマップでルートを開く ↗</a></div></div>
+<section class="day">
+  <h3><span class="date">12/15（火）仮日程</span> 梅田13:50発 → 有馬で湯に沈む </h3>
+  <p class="rain">☔ 雨なら: 雨なら送迎をバス停まで回してもらい、散歩は湯本坂の屋根続きの区間だけに。部屋露天と貸切を長めに取る。</p>
+  <div class="todo"><h5>この日のやること</h5><ul class="check"><li>13:20 梅田・阪急三番街バスターミナルへ（地下街直結／B1）</li><li>13:50 阪急観光バス「有馬温泉」行き乗車（約55分・1,400円）</li><li>14:45 有馬温泉〔有馬案内所〕着 → 078-904-0631 に電話で送迎依頼（予約不要・7:00〜21:00）</li><li>15:10 チェックイン。荷物を置いてまず部屋露天へ</li><li>15:30 部屋露天で90分。スマホは袋に入れて手の届かない所へ</li><li>17:30 貸切露天を1枠（宿泊客は無料／金泉と銀泉の両方）</li><li>18:30 部屋食で会席。量より品数、締めのご飯は控えめに</li><li>20:30 浴衣で湯本坂へ15分。平日の夜は人けが減る</li><li>21:30 戻って2回目の露天 → 23:30 就寝</li></ul></div>
+  <div class="stops"><article class="stop">
+  <div class="media">
+    <figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/%E7%82%AD%E9%85%B8%E6%B3%89%E6%BA%90_Tansan_Spring_-_panoramio.jpg/960px-%E7%82%AD%E9%85%B8%E6%B3%89%E6%BA%90_Tansan_Spring_-_panoramio.jpg" alt="竹取亭円山（泊）"><figcaption>iloverjoa / CC BY 3.0</figcaption></figure>
+    <div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=34.79531,135.25224&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+  <div class="body">
+    <div class="time"></div>
+    <h4>竹取亭円山（泊）</h4>
+    <p class="place">神戸市北区有馬町1364-1</p>
+    <p class="point">高台の一軒宿で、金泉と銀泉の貸切露天が4つ。宿泊客は無料で、順番待ちもほぼ無い。</p>
+    <p class="tips"><b>おすすめ</b> 部屋露天のスイートは高いので、貸切4つを使い倒す方が満足度は高い。チェックイン後すぐ予約表を確認。</p>
+  </div>
+</article><article class="stop">
+  <div class="media">
+    <figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Arimacho%2C_Kita_Ward%2C_Kobe%2C_Hyogo_Prefecture_651-1401%2C_Japan_-_panoramio_%285%29.jpg/960px-Arimacho%2C_Kita_Ward%2C_Kobe%2C_Hyogo_Prefecture_651-1401%2C_Japan_-_panoramio_%285%29.jpg" alt="湯本坂の夜さんぽ"><figcaption>hy95tg / CC BY 3.0</figcaption></figure>
+    <div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=34.79679,135.24793&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+  <div class="body">
+    <div class="time"></div>
+    <h4>湯本坂の夜さんぽ</h4>
+    <p class="place">有馬町 湯本坂</p>
+    <p class="point">温泉街のメインストリート。石段と湯けむりで、歩くだけで旅のスイッチが入る。</p>
+    <p class="tips"><b>おすすめ</b> 20時を過ぎると店は閉まり、人も半分以下。浴衣に羽織りで十分。足元は滑りにくい靴で。</p>
+  </div>
+</article><article class="stop">
+  <div class="media">
+    <figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/%E7%82%AD%E9%85%B8%E6%B3%89%E6%BA%90_Tansan_Spring_-_panoramio.jpg/960px-%E7%82%AD%E9%85%B8%E6%B3%89%E6%BA%90_Tansan_Spring_-_panoramio.jpg" alt="炭酸泉源公園"><figcaption>iloverjoa / CC BY 3.0</figcaption></figure>
+    <div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=34.79489,135.25044&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+  <div class="body">
+    <div class="time"></div>
+    <h4>炭酸泉源公園</h4>
+    <p class="place">有馬町 炭酸泉源</p>
+    <p class="point">炭酸せんべいの発祥に関わる炭酸水源。宿から徒歩5分で、夜は静かに湯の香りがする。</p>
+    <p class="tips"><b>おすすめ</b> 飲用不可の表示に従う。ベンチは数が少ないので、混んでいたら素通りして湯本坂へ。</p>
+  </div>
+</article></div>
+  <h5 class="grp">この日の食事</h5><div class="stops"><article class="stop mini"><div class="media"><figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/%E7%82%AD%E9%85%B8%E6%B3%89%E6%BA%90_Tansan_Spring_-_panoramio.jpg/960px-%E7%82%AD%E9%85%B8%E6%B3%89%E6%BA%90_Tansan_Spring_-_panoramio.jpg" alt="竹取亭円山 部屋食"><figcaption>iloverjoa / CC BY 3.0</figcaption></figure><div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=34.79531,135.25224&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div><div class="body"><h4>竹取亭円山 部屋食</h4><p class="place">有馬温泉・竹取亭円山 ・ 月替わり会席 / 宿代に含む（1泊2食） / 18:00〜／18:30〜</p><p class="point">移動で疲れた日に、部屋から出ずに食べ切れるのが最大の効用。食べる量を自分で調整できる。</p></div></article></div><h5 class="grp">この日の宿</h5><div class="stops"><article class="stop mini"><div class="media"><figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/%E7%82%AD%E9%85%B8%E6%B3%89%E6%BA%90_Tansan_Spring_-_panoramio.jpg/960px-%E7%82%AD%E9%85%B8%E6%B3%89%E6%BA%90_Tansan_Spring_-_panoramio.jpg" alt="竹取亭円山"><figcaption>iloverjoa / CC BY 3.0</figcaption></figure><div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=34.79531,135.25224&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div><div class="body"><h4>竹取亭円山</h4><p class="place">有馬温泉・高台 ・ 2名1泊2食 82,000円前後（平日・露天付き） / あり（今回は不要）</p><p class="point">送迎無料・貸切露天4つ無料・高台で静か。車なしでも完結する。</p></div></article><article class="stop mini"><div class="media"><figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/%E6%9C%89%E9%A6%AC%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%89%E3%83%9B%E3%83%86%E3%83%AB_-_panoramio.jpg/960px-%E6%9C%89%E9%A6%AC%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%89%E3%83%9B%E3%83%86%E3%83%AB_-_panoramio.jpg" alt="ねぎや陵楓閣"><figcaption>hajime / CC BY 3.0</figcaption></figure><div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=34.79851,135.24514&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div><div class="body"><h4>ねぎや陵楓閣</h4><p class="place">有馬温泉・中心 ・ 2名1泊2食 88,000円前後 / あり</p><p class="point">露天付き和洋室40㎡。街の中心に近く、歩いて土産も買える。</p></div></article></div>
+</section><section class="day">
+  <h3><span class="date">12/16（水）仮日程</span> 朝風呂 → 金の湯 → 13:00台に帰宅 </h3>
+  <p class="rain">☔ 雨なら: 雨なら朝風呂を長めに、土産は宿の売店と駅前で済ませる。金の湯は屋内なので雨でも可。</p>
+  <div class="todo"><h5>この日のやること</h5><ul class="check"><li>09:30 アラームなしで起床</li><li>09:45 朝風呂（大浴場が空いている時間帯）</li><li>10:30 朝食。部屋食なら11時までゆっくり</li><li>11:00 チェックアウト（荷物はフロント預け）</li><li>11:20 湯本坂を下って金の湯へ。足湯だけで済ませるのも可</li><li>12:00 土山人 有馬店で手打ち蕎麦の昼食</li><li>13:20 有馬温泉バス停へ（送迎があれば宿から）</li><li>13:50 阪急観光バスで梅田へ → 14:45着</li><li>15:00 解散。帰ったらその日は何も予定を入れない</li></ul></div>
+  <div class="stops"><article class="stop">
+  <div class="media">
+    <figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Kin-no-yu_Arima_Onsen_2013.jpg/1280px-Kin-no-yu_Arima_Onsen_2013.jpg" alt="金の湯"><figcaption>Wpcpey / CC BY-SA 4.0</figcaption></figure>
+    <div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=34.79679,135.24793&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+  <div class="body">
+    <div class="time"></div>
+    <h4>金の湯</h4>
+    <p class="place">有馬町833</p>
+    <p class="point">有馬の象徴、金泉の外湯。鉄分で赤茶色の湯は、冷えと肩こりに効く。</p>
+    <p class="tips"><b>おすすめ</b> 混むのは11〜15時。朝イチか夕方が空く。タオルは宿のを持参すると200円節約。休館日は当日確認。</p>
+  </div>
+</article><article class="stop">
+  <div class="media">
+    <figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/%E5%A6%AC%E6%B3%89%E6%BA%90_Uwanari_Spring_-_panoramio.jpg/960px-%E5%A6%AC%E6%B3%89%E6%BA%90_Uwanari_Spring_-_panoramio.jpg" alt="土山人 有馬店"><figcaption>iloverjoa / CC BY 3.0</figcaption></figure>
+    <div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=34.79584,135.24952&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+  <div class="body">
+    <div class="time"></div>
+    <h4>土山人 有馬店</h4>
+    <p class="place">有馬町 手打ち蕎麦</p>
+    <p class="point">石臼挽きの手打ち蕎麦。あっさりした昼食で、帰りのバスで眠くなるのがちょうどいい。</p>
+    <p class="tips"><b>おすすめ</b> 平日でも12時台は並ぶ。11:45入店が狙い目。天ぷらより「せいろ＋小鉢」が胃に優しい。</p>
+  </div>
+</article><article class="stop">
+  <div class="media">
+    <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/4/45/Tansansenbei17.JPG" alt="三津森本舗（炭酸せんべい）"><figcaption>Aska27 / CC BY-SA 3.0</figcaption></figure>
+    <div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=34.7967,135.2487&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+  <div class="body">
+    <div class="time"></div>
+    <h4>三津森本舗（炭酸せんべい）</h4>
+    <p class="place">有馬町 元祖炭酸煎餅</p>
+    <p class="point">明治から続く元祖。薄いせんべいが、炭酸泉の炭酸でふくらむ独特の食感。</p>
+    <p class="tips"><b>おすすめ</b> 店内で焼きたてを買える。割れやすいので、手提げは荷物の一番上に。日持ち約1ヶ月。</p>
+  </div>
+</article></div>
+  <h5 class="grp">この日の食事</h5><div class="stops"><article class="stop mini"><div class="media"><figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/%E5%A6%AC%E6%B3%89%E6%BA%90_Uwanari_Spring_-_panoramio.jpg/960px-%E5%A6%AC%E6%B3%89%E6%BA%90_Uwanari_Spring_-_panoramio.jpg" alt="土山人 有馬店"><figcaption>iloverjoa / CC BY 3.0</figcaption></figure><div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=34.79584,135.24952&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div><div class="body"><h4>土山人 有馬店</h4><p class="place">有馬温泉・湯本坂 ・ 手打ちせいろ蕎麦 / 1,500〜2,200円 / 11:00〜15:00頃（木曜休みの場合あり）</p><p class="point">帰りのバスの前に、重くない昼食。胃がもたれず、家に着いてから眠れる。</p></div></article></div><h5 class="grp">この日買える土産</h5><div class="stops"><article class="stop mini"><div class="media"><figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Croquette_and_Arima%EF%BC%9A%E3%82%B3%E3%83%AD%E3%83%83%E3%82%B1%E3%81%A8%E6%9C%89%E9%A6%AC_-_panoramio.jpg" alt="元祖 炭酸煎餅（三津森本舗）"><figcaption>studio IRONY / CC BY 3.0</figcaption></figure><div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=34.7967,135.2487&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div><div class="body"><h4>元祖 炭酸煎餅（三津森本舗）</h4><p class="place">有馬町 湯本坂 ・ 1袋 500円前後</p><p class="point">日持ち約1ヶ月。割れ物なので手提げで。</p></div></article><article class="stop mini"><div class="media"><figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/%E7%81%B0%E5%90%B9%E5%B1%8B_%E8%A5%BF%E7%94%B0%E7%AD%86%E5%BA%97_Arima_Writing_Brush_Store_-_panoramio.jpg/960px-%E7%81%B0%E5%90%B9%E5%B1%8B_%E8%A5%BF%E7%94%B0%E7%AD%86%E5%BA%97_Arima_Writing_Brush_Store_-_panoramio.jpg" alt="湯の花（入浴剤）"><figcaption>iloverjoa / CC BY 3.0</figcaption></figure><div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=34.7965,135.2489&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div><div class="body"><h4>湯の花（入浴剤）</h4><p class="place">湯の花堂本舗 ほか ・ 700〜1,500円</p><p class="point">粉なので機内持ち込みも可。湿気注意。</p></div></article></div>
+</section>
+<section class="card"><h3>ソウルフード（外せない6品）</h3><div class="stops"><article class="stop mini"><div class="media one"><figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/4/45/Tansansenbei17.JPG" alt="炭酸煎餅"><figcaption>Aska27 / CC BY-SA 3.0</figcaption></figure></div><div class="body"><h4>炭酸煎餅</h4><p class="place">炭酸泉の炭酸ガスで生地が膨らむ、有馬だけの薄焼き。</p><p class="point"></p></div></article><article class="stop mini"><div class="media"><figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Kin-no-yu_Arima_Onsen_2013.jpg/1280px-Kin-no-yu_Arima_Onsen_2013.jpg" alt="金泉（こんせん）"><figcaption>Wpcpey / CC BY-SA 4.0</figcaption></figure><div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=34.79679,135.24793&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div><div class="body"><h4>金泉（こんせん）</h4><p class="place">鉄分と塩で赤茶色。冷え性と肩こりに効くとされる。</p><p class="point"></p></div></article><article class="stop mini"><div class="media one"></div><div class="body"><h4>有馬山椒</h4><p class="place">実山椒の佃煮やオイル。土産物店で試食できる。</p><p class="point"></p></div></article><article class="stop mini"><div class="media one"></div><div class="body"><h4>有馬サイダー</h4><p class="place">炭酸泉由来の炭酸を使った瓶サイダー。風呂上がりに。</p><p class="point"></p></div></article><article class="stop mini"><div class="media one"><figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/%E6%89%8B%E6%89%93%E3%81%A1%E8%95%8E%E9%BA%A6%E3%82%80%E3%82%89%E3%81%8B%E3%81%BF_%2851690021827%29.jpg/960px-%E6%89%8B%E6%89%93%E3%81%A1%E8%95%8E%E9%BA%A6%E3%82%80%E3%82%89%E3%81%8B%E3%81%BF_%2851690021827%29.jpg" alt="手打ち蕎麦"><figcaption>m-louis .® from Osaka, Japan / CC BY-SA 2.0</figcaption></figure></div><div class="body"><h4>手打ち蕎麦</h4><p class="place">有馬は水が良い。昼は軽く蕎麦で締めるのが地元流。</p><p class="point"></p></div></article><article class="stop mini"><div class="media one"><figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/DSC03925-4_Sinter_Plant_Chimney_at_Night%2C_voestalpine_Donawitz%2C_2026-02.jpg/960px-DSC03925-4_Sinter_Plant_Chimney_at_Night%2C_voestalpine_Donawitz%2C_2026-02.jpg" alt="湯の花"><figcaption>Aciarium / CC BY 4.0</figcaption></figure></div><div class="body"><h4>湯の花</h4><p class="place">源泉の析出物。家の風呂で有馬の湯を再現できる。</p><p class="point"></p></div></article></div></section>
+<section class="card"><h3>リスクと対策</h3><ul><li><b>12/26以降の年末料金</b>（日程を決めるとき）→ 有馬は12/25までの平日が最も安い。年末は2〜3倍になるので日程から外す</li><li><b>露天付きの部屋が埋まる</b>（2〜3週間前）→ 平日でも露天付きは数が少ない。先に部屋を押さえ、バスは後からでよい</li><li><b>バスが満席で立席</b>（当日13:50便）→ 1本前（12:50）も候補に。往復の便をメモして宿に到着時刻を伝える</li><li><b>湯あたり・のぼせ</b>（滞在中）→ 1回15分まで。風呂上がりに水分。部屋露天は夜と朝に分ける</li><li><b>送迎の手配漏れ</b>（バス到着時）→ 予約不要だが電話が必要（078-904-0631／7:00〜21:00）。到着前に番号を開いておく</li></ul></section>
+<section class="card warn"><h3>未確認（出発前に公式で要確認）</h3><ul><li>宿の料金は平日・2食付・露天付き客室の目安。空室と実額は未確認（予約画面で確定）</li><li>バスの時刻は改正で変わる可能性あり。乗車1週間前に再確認</li><li>エステの空き枠は未確認（宿に到着後すぐの枠を依頼する前提）</li><li>金の湯の休館日・営業時間は当日確認</li></ul></section>
+<section class="card"><h3>出典</h3><ul><li>竹取亭円山 公式（送迎・アクセス・貸切露天） — <a href="https://www.taketoritei.com/access/">https://www.taketoritei.com/access/</a>（2026-12-11）</li><li>阪急観光バス 大阪梅田〔阪急三番街〕→有馬温泉〔有馬案内所〕 時刻・約55分 — <a href="https://www.navitime.co.jp/bus/diagram/timelist?departure=00025611&amp;arrival=00083827&amp;line=00020404">https://www.navitime.co.jp/bus/diagram/timelist?departure=00025611&amp;arrival=00083827&amp;line=00020404</a>（2026-12-11）</li><li>有馬温泉の宿泊相場（12月は安い時期・土曜との差） — <a href="https://yasumibi.com/areas/arima/">https://yasumibi.com/areas/arima/</a>（2026-12-11）</li><li>竹取亭円山 料金帯（2名1泊 47,673円〜） — <a href="https://www.jtb.co.jp/kokunai-hotel/htl/6435A16/plan/">https://www.jtb.co.jp/kokunai-hotel/htl/6435A16/plan/</a>（2026-12-11）</li><li>三津森本舗（元祖炭酸煎餅） — <a href="https://tansan.co.jp/">https://tansan.co.jp/</a>（2026-12-11）</li><li>土山人 有馬店（石臼挽き手打ち蕎麦） — <a href="https://www.dosanjin.com/arima.html">https://www.dosanjin.com/arima.html</a>（2026-12-11）</li></ul></section>
+<p style="color:#6d7f9c;font-size:14.7px;margin-top:30px">写真: Wikimedia Commons / 地図: Google Maps</p>
+</div></body></html>
